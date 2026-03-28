@@ -1,0 +1,427 @@
+<!-- views/help.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center - WeatherSphere</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .help-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .help-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .help-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .search-help {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .search-help input {
+            width: 100%;
+            padding: 20px 30px;
+            border: none;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 1.1rem;
+            padding-left: 60px;
+        }
+
+        .search-help i {
+            position: absolute;
+            left: 25px;
+            top: 22px;
+            font-size: 1.2rem;
+            opacity: 0.7;
+        }
+
+        .help-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .help-category {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .help-category:hover {
+            transform: translateY(-5px);
+        }
+
+        .help-category h2 {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+
+        .help-category h2 i {
+            color: var(--primary);
+        }
+
+        .help-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .help-links li {
+            margin: 15px 0;
+        }
+
+        .help-links a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            transition: background 0.3s ease;
+        }
+
+        .help-links a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .help-links i {
+            width: 20px;
+            color: var(--primary);
+        }
+
+        .faq-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .faq-section h2 {
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .faq-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 20px;
+        }
+
+        .faq-question {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-question:hover {
+            color: var(--primary);
+        }
+
+        .faq-answer {
+            opacity: 0.8;
+            line-height: 1.6;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-answer.show {
+            max-height: 200px;
+            margin-top: 10px;
+        }
+
+        .contact-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .contact-section h2 {
+            margin-bottom: 30px;
+        }
+
+        .contact-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 1rem;
+        }
+
+        .contact-form textarea {
+            grid-column: span 2;
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            outline: 2px solid var(--primary);
+        }
+
+        .contact-form button {
+            grid-column: span 2;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-form button:hover {
+            transform: scale(1.02);
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .contact-info-item i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-cloud-sun fa-2x"></i>
+                <h1>WeatherSphere</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="/profile"><i class="fas fa-user"></i> Profile</a></li>
+                <li><a href="/help" class="active"><i class="fas fa-question-circle"></i> Help</a></li>
+                <li><a href="/donate"><i class="fas fa-heart"></i> Donate</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="help-container">
+        <div class="help-header">
+            <h1>How can we help you?</h1>
+            <p>Find answers to common questions or contact our support team</p>
+        </div>
+
+        <div class="search-help">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search for help..." id="helpSearch">
+        </div>
+
+        <div class="help-grid">
+            <div class="help-category">
+                <h2><i class="fas fa-rocket"></i> Getting Started</h2>
+                <ul class="help-links">
+                    <li><a href="/help/topic/create-account"><i class="fas fa-user-plus"></i> Create an account</a></li>
+                    <li><a href="/help/topic/first-search"><i class="fas fa-search"></i> Your first weather search</a></li>
+                    <li><a href="/help/topic/location"><i class="fas fa-location-dot"></i> Use your current location</a></li>
+                    <li><a href="/help/topic/favorites"><i class="fas fa-heart"></i> Save favorite cities</a></li>
+                </ul>
+            </div>
+
+            <div class="help-category">
+                <h2><i class="fas fa-cog"></i> Features</h2>
+                <ul class="help-links">
+                    <li><a href="/help/topic/forecast"><i class="fas fa-chart-line"></i> Understanding forecasts</a></li>
+                    <li><a href="/help/topic/alerts"><i class="fas fa-bell"></i> Weather alerts</a></li>
+                    <li><a href="/help/topic/air-quality"><i class="fas fa-industry"></i> Air quality index</a></li>
+                    <li><a href="/help/topic/maps"><i class="fas fa-map"></i> Interactive maps</a></li>
+                </ul>
+            </div>
+
+            <div class="help-category">
+                <h2><i class="fas fa-user"></i> Account</h2>
+                <ul class="help-links">
+                    <li><a href="/help/topic/profile"><i class="fas fa-id-card"></i> Profile settings</a></li>
+                    <li><a href="/help/topic/preferences"><i class="fas fa-sliders"></i> Preferences</a></li>
+                    <li><a href="/help/topic/privacy"><i class="fas fa-shield"></i> Privacy & security</a></li>
+                    <li><a href="/help/topic/delete"><i class="fas fa-trash"></i> Delete account</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="faq-section">
+            <h2><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
+            <div id="faqContainer">
+                <!-- FAQs will be loaded here -->
+            </div>
+        </div>
+
+        <div class="contact-section">
+            <h2><i class="fas fa-envelope"></i> Contact Support</h2>
+            <form class="contact-form" id="contactForm">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <select required>
+                    <option value="">Select Topic</option>
+                    <option value="account">Account Issue</option>
+                    <option value="technical">Technical Problem</option>
+                    <option value="billing">Billing/Donation</option>
+                    <option value="feedback">Feedback</option>
+                    <option value="other">Other</option>
+                </select>
+                <input type="text" placeholder="Subject" required>
+                <textarea placeholder="Describe your issue..." required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+
+            <div class="contact-info">
+                <div class="contact-info-item">
+                    <i class="fas fa-envelope"></i>
+                    <h4>Email</h4>
+                    <p>support@weathersphere.com</p>
+                </div>
+                <div class="contact-info-item">
+                    <i class="fas fa-clock"></i>
+                    <h4>Response Time</h4>
+                    <p>Within 24 hours</p>
+                </div>
+                <div class="contact-info-item">
+                    <i class="fas fa-phone"></i>
+                    <h4>Phone (Emergency)</h4>
+                    <p>+91 1234567890</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="developer-info">
+            <p>Developed with ❤️ by <strong>Vidyansh Yadav</strong></p>
+            <p>© 2024 WeatherSphere Pro - Advanced Weather Intelligence Platform</p>
+        </div>
+    </footer>
+
+    <script>
+        // Load FAQs
+        async function loadFAQs() {
+            try {
+                const response = await fetch('/api/help/faq');
+                const faqs = await response.json();
+                
+                const container = document.getElementById('faqContainer');
+                container.innerHTML = faqs.map((faq, index) => `
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleFAQ(${index})">
+                            ${faq.question}
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer" id="faq${index}">
+                            ${faq.answer}
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading FAQs:', error);
+            }
+        }
+
+        window.toggleFAQ = function(index) {
+            const answer = document.getElementById(`faq${index}`);
+            const icon = answer.previousElementSibling.querySelector('i');
+            
+            answer.classList.toggle('show');
+            icon.classList.toggle('fa-chevron-down');
+            icon.classList.toggle('fa-chevron-up');
+        };
+
+        // Handle contact form
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            try {
+                const response = await fetch('/api/help/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    alert('Message sent successfully! We\'ll get back to you soon.');
+                    e.target.reset();
+                } else {
+                    alert('Failed to send message. Please try again.');
+                }
+            } catch (error) {
+                alert('Network error. Please try again later.');
+            }
+        });
+
+        // Search functionality
+        document.getElementById('helpSearch').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                
+                if (question.includes(searchTerm) || answer.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        loadFAQs();
+    </script>
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!-- views/donate.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support WeatherSphere - Donate</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+        .donate-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .donate-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .donate-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .donate-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .donate-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .donate-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .donate-card.popular {
+            border: 2px solid #ffd700;
+            position: relative;
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: #ffd700;
+            color: #333;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .donate-amount {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: var(--primary);
+        }
+
+        .donate-features {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+
+        .donate-features li {
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .donate-features i {
+            color: #4ecdc4;
+        }
+
+        .btn-donate {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-donate:hover {
+            transform: scale(1.05);
+        }
+
+        .custom-amount {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .custom-amount h2 {
+            margin-bottom: 20px;
+        }
+
+        .custom-input {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .custom-input input {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .custom-input button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .donate-razorpay-link {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .razorpay-link {
+            display: inline-block;
+            background: #3399ff;
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 20px 0;
+            transition: transform 0.3s ease;
+        }
+
+        .razorpay-link:hover {
+            transform: scale(1.05);
+            background: #2288ee;
+        }
+
+        .razorpay-link i {
+            margin-right: 10px;
+        }
+
+        .donation-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .stat i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            opacity: 0.8;
+        }
+
+        .donors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .donor {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .donor-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-cloud-sun fa-2x"></i>
+                <h1>WeatherSphere</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="/profile"><i class="fas fa-user"></i> Profile</a></li>
+                <li><a href="/help"><i class="fas fa-question-circle"></i> Help</a></li>
+                <li><a href="/donate" class="active"><i class="fas fa-heart"></i> Donate</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="donate-container">
+        <div class="donate-header">
+            <h1>Support WeatherSphere ❤️</h1>
+            <p>Help us keep providing accurate weather forecasts and improve our services</p>
+        </div>
+
+        <div class="donate-cards">
+            <div class="donate-card" onclick="initiatePayment(99)">
+                <i class="fas fa-cloud-sun fa-3x"></i>
+                <div class="donate-amount">₹99</div>
+                <h3>Basic Support</h3>
+                <ul class="donate-features">
+                    <li><i class="fas fa-check"></i> Ad-free for 1 month</li>
+                    <li><i class="fas fa-check"></i> Priority support</li>
+                    <li><i class="fas fa-check"></i> Weather alerts</li>
+                </ul>
+                <button class="btn-donate">Donate Now</button>
+            </div>
+
+            <div class="donate-card popular" onclick="initiatePayment(299)">
+                <span class="popular-badge">Most Popular</span>
+                <i class="fas fa-cloud-showers-heavy fa-3x"></i>
+                <div class="donate-amount">₹299</div>
+                <h3>Pro Support</h3>
+                <ul class="donate-features">
+                    <li><i class="fas fa-check"></i> All Basic features</li>
+                    <li><i class="fas fa-check"></i> Advanced forecasts</li>
+                    <li><i class="fas fa-check"></i> Export data</li>
+                    <li><i class="fas fa-check"></i> 10 favorite cities</li>
+                </ul>
+                <button class="btn-donate">Donate Now</button>
+            </div>
+
+            <div class="donate-card" onclick="initiatePayment(999)">
+                <i class="fas fa-bolt fa-3x"></i>
+                <div class="donate-amount">₹999</div>
+                <h3>Premium Support</h3>
+                <ul class="donate-features">
+                    <li><i class="fas fa-check"></i> All Pro features</li>
+                    <li><i class="fas fa-check"></i> Unlimited cities</li>
+                    <li><i class="fas fa-check"></i> API access</li>
+                    <li><i class="fas fa-check"></i> Lifetime supporter badge</li>
+                </ul>
+                <button class="btn-donate">Donate Now</button>
+            </div>
+        </div>
+
+        <div class="custom-amount">
+            <h2><i class="fas fa-pencil-alt"></i> Custom Amount</h2>
+            <div class="custom-input">
+                <input type="number" id="customAmount" placeholder="Enter amount in INR" min="10">
+                <button onclick="initiatePayment(document.getElementById('customAmount').value)">
+                    Donate Custom Amount
+                </button>
+            </div>
+        </div>
+
+        <div class="donate-razorpay-link">
+            <h2><i class="fas fa-link"></i> Direct Razorpay Payment Link</h2>
+            <p>Use this personalized link for quick payments:</p>
+            <a href="https://rzp.io/l/your-link" target="_blank" class="razorpay-link">
+                <i class="fas fa-qrcode"></i> razorpay.me/@vidyanshyadav
+            </a>
+            <p>Scan QR code or click to pay via UPI, cards, or netbanking</p>
+        </div>
+
+        <div class="donation-stats">
+            <div class="stat">
+                <i class="fas fa-users"></i>
+                <div class="stat-number">1,234</div>
+                <div class="stat-label">Total Donors</div>
+            </div>
+            <div class="stat">
+                <i class="fas fa-rupee-sign"></i>
+                <div class="stat-number">₹1,23,456</div>
+                <div class="stat-label">Total Raised</div>
+            </div>
+            <div class="stat">
+                <i class="fas fa-heart"></i>
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Happy Donors</div>
+            </div>
+            <div class="stat">
+                <i class="fas fa-calendar"></i>
+                <div class="stat-number">30+</div>
+                <div class="stat-label">Days of Service</div>
+            </div>
+        </div>
+
+        <h2 style="margin: 40px 0 20px;"><i class="fas fa-star"></i> Recent Supporters</h2>
+        <div class="donors-grid" id="recentDonors">
+            <!-- Donors will be loaded here -->
+        </div>
+    </div>
+
+    <footer>
+        <div class="developer-info">
+            <p>Developed with ❤️ by <strong>Vidyansh Yadav</strong></p>
+            <p>© 2024 WeatherSphere Pro - Advanced Weather Intelligence Platform</p>
+        </div>
+    </footer>
+
+    <script>
+        async function initiatePayment(amount) {
+            if (!amount || amount < 10) {
+                alert('Please enter a valid amount (minimum ₹10)');
+                return;
+            }
+
+            try {
+                // Create order
+                const response = await fetch('/api/create-order', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ amount, currency: 'INR' })
+                });
+
+                const data = await response.json();
+
+                if (!data.success) {
+                    alert('Failed to create order. Please try again.');
+                    return;
+                }
+
+                // Razorpay options
+                const options = {
+                    key: 'YOUR_RAZORPAY_KEY_ID',
+                    amount: data.amount,
+                    currency: data.currency,
+                    name: 'WeatherSphere',
+                    description: 'Donation to WeatherSphere',
+                    image: '/images/logo.png',
+                    order_id: data.orderId,
+                    handler: async function(response) {
+                        // Verify payment
+                        const verifyResponse = await fetch('/api/verify-payment', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                razorpay_order_id: response.razorpay_order_id,
+                                razorpay_payment_id: response.razorpay_payment_id,
+                                razorpay_signature: response.razorpay_signature,
+                                amount: amount,
+                                currency: 'INR'
+                            })
+                        });
+
+                        const verifyData = await verifyResponse.json();
+
+                        if (verifyData.success) {
+                            alert('Thank you for your donation! ❤️');
+                            location.reload();
+                        } else {
+                            alert('Payment verification failed. Please contact support.');
+                        }
+                    },
+                    prefill: {
+                        name: document.getElementById('userName')?.textContent || 'WeatherSphere User',
+                        email: '',
+                        contact: ''
+                    },
+                    notes: {
+                        address: 'WeatherSphere Donation'
+                    },
+                    theme: {
+                        color: '#667eea'
+                    }
+                };
+
+                const razorpay = new Razorpay(options);
+                razorpay.open();
+
+            } catch (error) {
+                console.error('Payment error:', error);
+                alert('Failed to initiate payment. Please try again.');
+            }
+        }
+
+        // Load recent donors
+        async function loadRecentDonors() {
+            try {
+                const response = await fetch('/api/donations/recent');
+                const donors = await response.json();
+                
+                const container = document.getElementById('recentDonors');
+                container.innerHTML = donors.map(donor => `
+                    <div class="donor">
+                        <div class="donor-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div>
+                            <div><strong>${donor.username || 'Anonymous'}</strong></div>
+                            <div>₹${donor.amount}</div>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading donors:', error);
+            }
+        }
+
+        loadRecentDonors();
+    </script>
+</body>
+</html>

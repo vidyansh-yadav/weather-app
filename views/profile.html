@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - WeatherSphere</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Profile specific styles */
+        .profile-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            text-align: center;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .profile-avatar {
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar i {
+            color: white;
+            opacity: 0.9;
+        }
+
+        .profile-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .profile-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .profile-stats span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 25px;
+        }
+
+        .profile-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .profile-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .profile-sidebar, .profile-main {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .sidebar-section {
+            margin-bottom: 30px;
+        }
+
+        .sidebar-section h3 {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-card i {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .preferences-list {
+            margin-bottom: 20px;
+        }
+
+        .preference-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .preference-item:last-child {
+            border-bottom: none;
+        }
+
+        .preference-item select {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .preference-item select option {
+            background: #2c3e50;
+            color: white;
+        }
+
+        .btn-save, .btn-account {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-save:hover, .btn-account:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-save {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+        }
+
+        .btn-danger {
+            background: rgba(231, 76, 60, 0.2);
+        }
+
+        .btn-danger:hover {
+            background: rgba(231, 76, 60, 0.3);
+        }
+
+        .profile-main h2 {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .activity-section, .favorites-section, .history-section, .achievements-section, .advanced-settings {
+            margin-bottom: 30px;
+        }
+
+        .activity-timeline {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(52, 152, 219, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .activity-icon i {
+            color: var(--primary);
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .activity-time {
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .favorite-location {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .favorite-location:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .favorite-location i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .favorite-location h4 {
+            margin-bottom: 5px;
+        }
+
+        .favorite-location p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .history-section canvas {
+            width: 100% !important;
+            height: 300px !important;
+            margin-top: 20px;
+        }
+
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .badge.earned {
+            background: rgba(46, 204, 113, 0.1);
+            border: 2px solid var(--success);
+        }
+
+        .badge.locked {
+            opacity: 0.5;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px dashed rgba(255, 255, 255, 0.3);
+        }
+
+        .badge i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .badge.earned i {
+            color: var(--success);
+        }
+
+        .badge.locked i {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .badge-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .badge-status {
+            font-size: 0.8rem;
+            padding: 3px 10px;
+            border-radius: 25px;
+            display: inline-block;
+        }
+
+        .badge.earned .badge-status {
+            background: rgba(46, 204, 113, 0.2);
+            color: var(--success);
+        }
+
+        .badge.locked .badge-status {
+            background: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .setting-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .setting-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .alert-settings, .sharing-settings {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .alert-settings label, .sharing-settings label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .setting-note {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        #dataRetention {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #dataRetention option {
+            background: #2c3e50;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-cloud-sun fa-2x"></i>
+                <h1>WeatherSphere</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="/profile" class="active"><i class="fas fa-user"></i> Profile</a></li>
+                <li><a href="#"><i class="fas fa-history"></i> History</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="#"><i class="fas fa-question-circle"></i> Help</a></li>
+            </ul>
+            <div class="user-info">
+                <span id="profileUserName"></span>
+                <button class="btn-auth" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="profile-container">
+        <!-- Profile Header -->
+        <section class="profile-header">
+            <div class="profile-avatar">
+                <i class="fas fa-user-circle fa-6x"></i>
+            </div>
+            <h1 id="profileName">Loading...</h1>
+            <p id="profileEmail">Loading...</p>
+            <p id="profileLocation">Location: Loading...</p>
+            <div class="profile-stats">
+                <span><i class="fas fa-calendar-alt"></i> Member since: <span id="memberSince"></span></span>
+                <span><i class="fas fa-search"></i> Searches: <span id="searchCount">0</span></span>
+                <span><i class="fas fa-star"></i> Favorites: <span id="favoriteCount">0</span></span>
+            </div>
+        </section>
+
+        <!-- Profile Content -->
+        <section class="profile-content">
+            <!-- Sidebar -->
+            <aside class="profile-sidebar">
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-chart-line"></i> Quick Stats</h3>
+                    <div class="stat-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-cloud-sun"></i>
+                            <div class="stat-value" id="daysActive">7</div>
+                            <div class="stat-label">Days Active</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="stat-value" id="citiesViewed">12</div>
+                            <div class="stat-label">Cities Viewed</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-bell"></i>
+                            <div class="stat-value" id="alertsReceived">3</div>
+                            <div class="stat-label">Alerts Received</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-cog"></i> Preferences</h3>
+                    <div class="preferences-list">
+                        <div class="preference-item">
+                            <span>Temperature Unit:</span>
+                            <select id="profileUnitSelect">
+                                <option value="metric">Celsius (°C)</option>
+                                <option value="imperial">Fahrenheit (°F)</option>
+                            </select>
+                        </div>
+                        <div class="preference-item">
+                            <span>Theme:</span>
+                            <select id="profileThemeSelect">
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                                <option value="auto">Auto</option>
+                            </select>
+                        </div>
+                        <div class="preference-item">
+                            <span>Notifications:</span>
+                            <label class="switch">
+                                <input type="checkbox" id="profileNotifications">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <button class="btn-save" onclick="savePreferences()">
+                        <i class="fas fa-save"></i> Save Preferences
+                    </button>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fas fa-shield-alt"></i> Account</h3>
+                    <button class="btn-account" onclick="changePassword()">
+                        <i class="fas fa-key"></i> Change Password
+                    </button>
+                    <button class="btn-account" onclick="exportAllData()">
+                        <i class="fas fa-download"></i> Export All Data
+                    </button>
+                    <button class="btn-account btn-danger" onclick="deleteAccount()">
+                        <i class="fas fa-trash"></i> Delete Account
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="profile-main">
+                <!-- Recent Activity -->
+                <section class="activity-section">
+                    <h2><i class="fas fa-history"></i> Recent Activity</h2>
+                    <div class="activity-timeline" id="activityTimeline">
+                        <!-- Activity items will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Favorite Locations -->
+                <section class="favorites-section">
+                    <h2><i class="fas fa-heart"></i> Favorite Locations</h2>
+                    <div class="favorites-grid" id="favoritesGrid">
+                        <!-- Favorite locations will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Weather History -->
+                <section class="history-section">
+                    <h2><i class="fas fa-chart-bar"></i> Weather History</h2>
+                    <div class="chart-container">
+                        <canvas id="historyChart"></canvas>
+                    </div>
+                </section>
+
+                <!-- Achievement Badges -->
+                <section class="achievements-section">
+                    <h2><i class="fas fa-trophy"></i> Achievements</h2>
+                    <div class="badges-grid" id="badgesGrid">
+                        <!-- Achievement badges will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Settings -->
+                <section class="advanced-settings">
+                    <h2><i class="fas fa-sliders-h"></i> Advanced Settings</h2>
+                    <div class="settings-grid">
+                        <div class="setting-card">
+                            <h3>Weather Alerts</h3>
+                            <div class="alert-settings">
+                                <label>
+                                    <input type="checkbox" id="alertRain" checked> Rain Alerts
+                                </label>
+                                <label>
+                                    <input type="checkbox" id="alertStorm" checked> Storm Alerts
+                                </label>
+                                <label>
+                                    <input type="checkbox" id="alertHeat" checked> Heat Wave Alerts
+                                </label>
+                                <label>
+                                    <input type="checkbox" id="alertCold" checked> Cold Wave Alerts
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="setting-card">
+                            <h3>Data Sharing</h3>
+                            <div class="sharing-settings">
+                                <label>
+                                    <input type="checkbox" id="shareAnonymous"> Anonymous Data Sharing
+                                </label>
+                                <label>
+                                    <input type="checkbox" id="shareResearch"> Contribute to Research
+                                </label>
+                                <p class="setting-note">Help improve weather prediction models</p>
+                            </div>
+                        </div>
+
+                        <div class="setting-card">
+                            <h3>Data Retention</h3>
+                            <select id="dataRetention">
+                                <option value="30">30 days</option>
+                                <option value="90">90 days</option>
+                                <option value="365" selected>1 year</option>
+                                <option value="forever">Forever</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn-save" onclick="saveAdvancedSettings()">
+                        <i class="fas fa-save"></i> Save Advanced Settings
+                    </button>
+                </section>
+            </main>
+        </section>
+    </div>
+
+    <footer>
+        <div class="developer-info">
+            <p>Advanced Weather Platform Developed by <strong>Vidyansh Yadav</strong></p>
+            <p>© 2024 WeatherSphere Pro - All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        class ProfileManager {
+            constructor() {
+                this.userData = null;
+                this.historyChart = null;
+                this.initializeProfile();
+            }
+
+            async initializeProfile() {
+                await this.loadProfileData();
+                this.setupEventListeners();
+                this.loadActivityHistory();
+                this.loadFavoriteLocations();
+                this.loadAchievements();
+                this.initializeHistoryChart();
+            }
+
+            async loadProfileData() {
+                try {
+                    const response = await fetch('/api/user/profile');
+                    if (response.ok) {
+                        this.userData = await response.json();
+                        this.updateProfileDisplay();
+                    } else {
+                        window.location.href = '/';
+                    }
+                } catch (error) {
+                    console.error('Error loading profile:', error);
+                    window.location.href = '/';
+                }
+            }
+
+            updateProfileDisplay() {
+                if (!this.userData) return;
+                
+                document.getElementById('profileName').textContent = this.userData.username || 'User';
+                document.getElementById('profileEmail').textContent = this.userData.email || 'user@example.com';
+                document.getElementById('profileUserName').textContent = this.userData.username || 'User';
+                
+                if (this.userData.location) {
+                    document.getElementById('profileLocation').textContent = 
+                        `Location: ${this.userData.location}`;
+                }
+                
+                if (this.userData.createdAt) {
+                    document.getElementById('memberSince').textContent = 
+                        new Date(this.userData.createdAt).toLocaleDateString();
+                }
+                
+                // Update preferences
+                if (this.userData.preferences) {
+                    document.getElementById('profileUnitSelect').value = this.userData.preferences.units || 'metric';
+                    document.getElementById('profileThemeSelect').value = this.userData.preferences.theme || 'light';
+                    document.getElementById('profileNotifications').checked = this.userData.preferences.notifications || false;
+                }
+                
+                // Update stats
+                document.getElementById('searchCount').textContent = 
+                    (this.userData.activity && this.userData.activity.searchHistory) 
+                    ? this.userData.activity.searchHistory.length 
+                    : 0;
+                    
+                document.getElementById('favoriteCount').textContent = 
+                    (this.userData.preferences && this.userData.preferences.cities) 
+                    ? this.userData.preferences.cities.length 
+                    : 0;
+            }
+
+            setupEventListeners() {
+                document.getElementById('profileUnitSelect').addEventListener('change', () => this.savePreferences());
+                document.getElementById('profileThemeSelect').addEventListener('change', () => this.savePreferences());
+                document.getElementById('profileNotifications').addEventListener('change', () => this.savePreferences());
+            }
+
+            async savePreferences() {
+                const preferences = {
+                    units: document.getElementById('profileUnitSelect').value,
+                    theme: document.getElementById('profileThemeSelect').value,
+                    notifications: document.getElementById('profileNotifications').checked
+                };
+
+                try {
+                    const response = await fetch('/api/user/preferences', {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ preferences })
+                    });
+
+                    if (response.ok) {
+                        this.showNotification('Preferences saved successfully!', 'success');
+                        this.userData.preferences = { ...this.userData.preferences, ...preferences };
+                    }
+                } catch (error) {
+                    this.showNotification('Failed to save preferences', 'error');
+                }
+            }
+
+            async loadActivityHistory() {
+                try {
+                    const response = await fetch('/api/user/activity');
+                    if (response.ok) {
+                        const activity = await response.json();
+                        this.displayActivityTimeline(activity);
+                    }
+                } catch (error) {
+                    console.error('Error loading activity:', error);
+                    // Show mock data
+                    this.displayActivityTimeline([
+                        {
+                            type: 'search',
+                            title: 'Searched for Faridabad weather',
+                            timestamp: new Date(Date.now() - 3600000)
+                        },
+                        {
+                            type: 'login',
+                            title: 'Logged into account',
+                            timestamp: new Date(Date.now() - 7200000)
+                        }
+                    ]);
+                }
+            }
+
+            displayActivityTimeline(activity) {
+                const timeline = document.getElementById('activityTimeline');
+                if (!timeline) return;
+                
+                timeline.innerHTML = activity.map(item => `
+                    <div class="activity-item">
+                        <div class="activity-icon">
+                            <i class="fas ${this.getActivityIcon(item.type)}"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-title">${item.title}</div>
+                            <div class="activity-time">${new Date(item.timestamp).toLocaleString()}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            getActivityIcon(type) {
+                const icons = {
+                    search: 'fa-search',
+                    favorite: 'fa-heart',
+                    alert: 'fa-bell',
+                    login: 'fa-sign-in-alt',
+                    logout: 'fa-sign-out-alt',
+                    weather: 'fa-cloud-sun'
+                };
+                return icons[type] || 'fa-info-circle';
+            }
+
+            loadFavoriteLocations() {
+                const favorites = [
+                    { city: 'Delhi', country: 'India', temp: '32°C', condition: 'Sunny' },
+                    { city: 'Mumbai', country: 'India', temp: '28°C', condition: 'Humid' },
+                    { city: 'Bangalore', country: 'India', temp: '25°C', condition: 'Cloudy' },
+                    { city: 'New York', country: 'USA', temp: '18°C', condition: 'Clear' },
+                    { city: 'London', country: 'UK', temp: '12°C', condition: 'Rainy' }
+                ];
+
+                const favoritesGrid = document.getElementById('favoritesGrid');
+                if (!favoritesGrid) return;
+                
+                favoritesGrid.innerHTML = favorites.map(location => `
+                    <div class="favorite-location">
+                        <i class="fas fa-city"></i>
+                        <h4>${location.city}</h4>
+                        <p>${location.country}</p>
+                        <p>${location.temp} • ${location.condition}</p>
+                    </div>
+                `).join('');
+            }
+
+            loadAchievements() {
+                const badges = [
+                    { id: 1, name: 'Weather Explorer', icon: 'fa-compass', earned: true },
+                    { id: 2, name: 'City Collector', icon: 'fa-city', earned: true },
+                    { id: 3, name: 'Early Bird', icon: 'fa-sunrise', earned: false },
+                    { id: 4, name: 'Storm Chaser', icon: 'fa-bolt', earned: true },
+                    { id: 5, name: 'Global Traveler', icon: 'fa-globe-americas', earned: false },
+                    { id: 6, name: 'Data Analyst', icon: 'fa-chart-bar', earned: true }
+                ];
+
+                const badgesGrid = document.getElementById('badgesGrid');
+                if (!badgesGrid) return;
+                
+                badgesGrid.innerHTML = badges.map(badge => `
+                    <div class="badge ${badge.earned ? 'earned' : 'locked'}">
+                        <i class="fas ${badge.icon} fa-2x"></i>
+                        <div class="badge-name">${badge.name}</div>
+                        <div class="badge-status">${badge.earned ? 'Earned' : 'Locked'}</div>
+                    </div>
+                `).join('');
+            }
+
+            initializeHistoryChart() {
+                const ctx = document.getElementById('historyChart');
+                if (!ctx) return;
+                
+                const chartCtx = ctx.getContext('2d');
+                
+                // Destroy existing chart if it exists
+                if (this.historyChart) {
+                    this.historyChart.destroy();
+                }
+                
+                this.historyChart = new Chart(chartCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'],
+                        datasets: [{
+                            label: 'Average Temperature (°C)',
+                            data: [15, 18, 22, 26, 30, 28, 25, 27],
+                            borderColor: '#3498db',
+                            backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.4
+                        }, {
+                            label: 'Search Activity',
+                            data: [5, 8, 12, 15, 10, 14, 16, 18],
+                            borderColor: '#2ecc71',
+                            backgroundColor: 'rgba(46, 204, 113, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            }
+
+            showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.textContent = message;
+                notification.style.position = 'fixed';
+                notification.style.top = '20px';
+                notification.style.right = '20px';
+                notification.style.padding = '15px 25px';
+                notification.style.background = type === 'success' ? '#2ecc71' : 
+                                               type === 'error' ? '#e74c3c' : 
+                                               type === 'warning' ? '#f39c12' : '#3498db';
+                notification.style.color = 'white';
+                notification.style.borderRadius = '10px';
+                notification.style.zIndex = '1000';
+                notification.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.2)';
+                
+                document.body.appendChild(notification);
+                
+                // Show animation
+                setTimeout(() => {
+                    notification.style.transition = 'transform 0.3s ease';
+                    notification.style.transform = 'translateX(0)';
+                }, 10);
+                
+                // Auto remove after 3 seconds
+                setTimeout(() => {
+                    notification.style.transform = 'translateX(150%)';
+                    setTimeout(() => {
+                        if (document.body.contains(notification)) {
+                            document.body.removeChild(notification);
+                        }
+                    }, 300);
+                }, 3000);
+            }
+        }
+
+        // Initialize profile manager
+        const profileManager = new ProfileManager();
+
+        // Global functions
+        function logout() {
+            fetch('/api/auth/logout')
+                .then(() => window.location.href = '/')
+                .catch(error => console.error('Logout error:', error));
+        }
+
+        function changePassword() {
+            const newPassword = prompt('Enter new password:');
+            if (newPassword && newPassword.length >= 6) {
+                profileManager.showNotification('Password change requested. Check your email for confirmation.', 'info');
+            } else if (newPassword) {
+                profileManager.showNotification('Password must be at least 6 characters long', 'warning');
+            }
+        }
+
+        function deleteAccount() {
+            if (confirm('⚠️ Are you sure you want to delete your account?\n\nThis action will:\n• Permanently delete all your data\n• Remove your profile\n• Cancel all subscriptions\n\nThis action cannot be undone.')) {
+                profileManager.showNotification('Account deletion request sent to admin', 'warning');
+                setTimeout(() => {
+                    profileManager.showNotification('Account scheduled for deletion in 7 days', 'info');
+                }, 2000);
+            }
+        }
+
+        function exportAllData() {
+            profileManager.showNotification('Preparing your data for export...', 'info');
+            
+            // Simulate export process
+            setTimeout(() => {
+                const data = {
+                    user: profileManager.userData,
+                    exportDate: new Date().toISOString(),
+                    generatedBy: 'WeatherSphere Pro'
+                };
+                
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `weathersphere-data-${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                profileManager.showNotification('Data exported successfully!', 'success');
+            }, 1500);
+        }
+
+        function saveAdvancedSettings() {
+            const settings = {
+                alerts: {
+                    rain: document.getElementById('alertRain').checked,
+                    storm: document.getElementById('alertStorm').checked,
+                    heat: document.getElementById('alertHeat').checked,
+                    cold: document.getElementById('alertCold').checked
+                },
+                sharing: {
+                    anonymous: document.getElementById('shareAnonymous').checked,
+                    research: document.getElementById('shareResearch').checked
+                },
+                retention: document.getElementById('dataRetention').value
+            };
+            
+            // Save to localStorage (in real app, send to server)
+            localStorage.setItem('weatherAdvancedSettings', JSON.stringify(settings));
+            profileManager.showNotification('Advanced settings saved successfully!', 'success');
+        }
+
+        // Load saved settings on page load
+        window.addEventListener('load', function() {
+            const savedSettings = localStorage.getItem('weatherAdvancedSettings');
+            if (savedSettings) {
+                const settings = JSON.parse(savedSettings);
+                if (settings.alerts) {
+                    document.getElementById('alertRain').checked = settings.alerts.rain;
+                    document.getElementById('alertStorm').checked = settings.alerts.storm;
+                    document.getElementById('alertHeat').checked = settings.alerts.heat;
+                    document.getElementById('alertCold').checked = settings.alerts.cold;
+                }
+                if (settings.sharing) {
+                    document.getElementById('shareAnonymous').checked = settings.sharing.anonymous;
+                    document.getElementById('shareResearch').checked = settings.sharing.research;
+                }
+                if (settings.retention) {
+                    document.getElementById('dataRetention').value = settings.retention;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
